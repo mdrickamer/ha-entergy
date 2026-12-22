@@ -1,2 +1,12 @@
 # Test-only dependencies. The integration itself has no runtime requirements.
 pytest-homeassistant-custom-component==0.13.375
+
+# 0.13.375 extracts its pytest plugin from Home Assistant 2026.10.4. That
+# plugin's session fixture patches habluetooth.util.recover_adapter.
+# home-assistant-bluetooth depends on habluetooth with no upper bound, and
+# habluetooth 10.0.0 removed that name, so every test errors during setup.
+# Pin the Bluetooth packages Home Assistant 2026.10.4 ships with.
+habluetooth==7.1.2
+bluetooth-adapters==2.4.0
+bluetooth-auto-recovery==1.6.4
+bluetooth-data-tools==1.29.24
